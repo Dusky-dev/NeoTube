@@ -174,7 +174,7 @@ Home Page:
   Explore description: "为与你兴趣相关的新频道提供更多推荐机会。"
   Turn off recommendations: 关闭推荐
   Recommended for you: "为你推荐"
-  Recommendations description: "根据观看记录在你的设备上对视频进行排序。频道 ID 和主题搜索请求会发送到你所选的后端，以查找视频。"
+  Recommendations description: "根据观看记录在你的设备上对视频进行排序。频道 ID 会发送到你所选的后端，以查找视频。"
   Enable recommendations: "启用推荐"
   Recommendations need history: "启用观看记录并观看一些视频，即可获得推荐。"
   No recommendations: "未找到推荐内容。观看更多视频后，请尝试刷新。"
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: 自定义首页以重新显示版块。
   Hide subscribed channels: 隐藏已订阅的频道
   Hide subscribed channels description: 隐藏你已订阅频道的视频，为新频道腾出更多空间。
+  Search for your topics: "搜索你的主题"
+  Search for your topics description: "能找到更多新频道，但会将你所看内容中的词语发送到你所选的后端。"
+  Personalize Up Next: "个性化接下来播放"
+  Personalize Up Next description: "优先显示符合你兴趣的视频。此操作在你的设备上进行。"
+  Your interests: "你的兴趣"
+  Your interests description: "在你的设备上根据你观看、评价、搜索和跳过的内容得出。"
 Subscriptions:
   No Subscriptions: "还没有订阅"
   No Subscriptions Description: "从其他应用或备份导入订阅，或搜索频道并订阅。"

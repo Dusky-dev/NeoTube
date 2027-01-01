@@ -176,7 +176,7 @@ Home Page:
   Explore description: "Giv mere plads til nye kanaler med relation til dine interesser."
   Turn off recommendations: Slå anbefalinger fra
   Recommended for you: "Anbefalet til dig"
-  Recommendations description: "Rangér videoer på din enhed ud fra din afspilningshistorik. Kanal-id'er og emnesøgninger sendes til din valgte backend for at finde videoer."
+  Recommendations description: "Rangér videoer på din enhed ud fra din afspilningshistorik. Kanal-id'er sendes til din valgte backend for at finde videoer."
   Enable recommendations: "Aktivér anbefalinger"
   Recommendations need history: "Se nogle videoer med historik slået til for at få anbefalinger."
   No recommendations: "Ingen anbefalinger fundet. Prøv at opdatere, når du har set flere videoer."
@@ -226,6 +226,12 @@ Home Page:
   All sections hidden description: Tilpas startsiden for at vise en sektion igen.
   Hide subscribed channels: Skjul abonnerede kanaler
   Hide subscribed channels description: Skjuler videoer fra kanaler, du abonnerer på, så nye kanaler får mere plads.
+  Search for your topics: "Søg efter dine emner"
+  Search for your topics description: "Finder flere nye kanaler, men sender ord fra det, du ser, til din valgte backend."
+  Personalize Up Next: "Tilpas Næste"
+  Personalize Up Next description: "Sætter videoer, der passer til dine interesser, først. Det sker på din enhed."
+  Your interests: "Dine interesser"
+  Your interests description: "Lært på din enhed ud fra det, du ser, bedømmer, søger efter og springer over."
 Subscriptions:
   No Subscriptions: "Ingen abonnementer endnu"
   No Subscriptions Description: "Importér dine abonnementer fra en anden app eller en sikkerhedskopi, eller søg efter en kanal og abonnér på den."

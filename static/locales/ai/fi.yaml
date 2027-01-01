@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Anna enemmän tilaa uusille kanaville, jotka liittyvät kiinnostuksenkohteisiisi."
   Turn off recommendations: Poista suositukset käytöstä
   Recommended for you: "Sinulle suositeltua"
-  Recommendations description: "Järjestä videot laitteellasi katseluhistoriasi perusteella. Kanavatunnukset ja aihehaut lähetetään valitsemaasi taustapalveluun videoiden löytämiseksi."
+  Recommendations description: "Järjestä videot laitteellasi katseluhistoriasi perusteella. Kanavatunnukset lähetetään valitsemaasi taustapalveluun videoiden löytämiseksi."
   Enable recommendations: "Ota suositukset käyttöön"
   Recommendations need history: "Saat suosituksia katsomalla videoita katseluhistorian ollessa käytössä."
   No recommendations: "Suosituksia ei löytynyt. Kokeile päivittää, kun olet katsonut lisää videoita."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Mukauta etusivua, jotta voit näyttää osion uudelleen.
   Hide subscribed channels: Piilota tilatut kanavat
   Hide subscribed channels description: Piilottaa videot tilaamiltasi kanavilta, jotta uudet kanavat saavat enemmän tilaa.
+  Search for your topics: "Hae aiheitasi"
+  Search for your topics description: "Löytää enemmän uusia kanavia, mutta lähettää sanoja katsomastasi valitsemaasi taustapalveluun."
+  Personalize Up Next: "Mukauta Seuraavaksi-luetteloa"
+  Personalize Up Next description: "Näyttää kiinnostuksen kohteisiisi sopivat videot ensin. Tämä tapahtuu laitteellasi."
+  Your interests: "Kiinnostuksen kohteesi"
+  Your interests description: "Opittu laitteellasi siitä, mitä katsot, arvioit, haet ja ohitat."
 Subscriptions:
   No Subscriptions: "Ei vielä tilauksia"
   No Subscriptions Description: "Tuo tilauksesi toisesta sovelluksesta tai varmuuskopiosta, tai hae kanava ja tilaa se."

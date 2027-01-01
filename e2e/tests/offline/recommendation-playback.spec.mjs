@@ -23,7 +23,13 @@ test('learns actual playback on pause without watch statistics and stops when di
   const learned = () => page.evaluate(() => window.$store
     .getters.getRecommendationRecords.find(record => record.videoId === 'jNQXAC9IVRw'))
   await expect.poll(async () => (await learned())?.watchSeconds ?? 0).toBeGreaterThan(2)
+  // A rating teaches the recommendations without an account
+  const like = page.getByRole('button', { name: /^More like this/ })
+  await like.click()
+  await expect(like).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(async () => (await learned()).feedback).toBe('positive')
   const before = await learned()
+  expect(before.related.length).toBeGreaterThan(0)
   expect(before.lengthSeconds).toBeGreaterThan(0)
   expect(before.authorId).toBeTruthy()
   await page.evaluate(() => window.$store.dispatch('updateEnableHomeRecommendations', false))

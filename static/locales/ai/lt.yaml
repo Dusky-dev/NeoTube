@@ -207,7 +207,7 @@ Home Page:
   Explore description: "Skirti daugiau vietos naujiems kanalams, susijusiems su jūsų pomėgiais."
   Turn off recommendations: Išjungti rekomendacijas
   Recommended for you: "Rekomenduojama jums"
-  Recommendations description: "Rikiuokite vaizdo įrašus savo įrenginyje pagal žiūrėjimo istoriją. Kanalų identifikatoriai ir paieškos pagal temas siunčiami į pasirinktą posistemę vaizdo įrašams rasti."
+  Recommendations description: "Rikiuokite vaizdo įrašus savo įrenginyje pagal žiūrėjimo istoriją. Kanalų identifikatoriai siunčiami į pasirinktą posistemę vaizdo įrašams rasti."
   Enable recommendations: "Įjungti rekomendacijas"
   Recommendations need history: "Peržiūrėkite kelis vaizdo įrašus su įjungta istorija, kad gautumėte rekomendacijų."
   No recommendations: "Rekomendacijų nerasta. Pabandykite atnaujinti peržiūrėję daugiau vaizdo įrašų."
@@ -257,6 +257,12 @@ Home Page:
   All sections hidden description: Tinkinkite pradžios puslapį, kad vėl būtų rodomas skyrius.
   Hide subscribed channels: Slėpti prenumeruojamus kanalus
   Hide subscribed channels description: Slepia vaizdo įrašus iš kanalų, kuriuos prenumeruojate, kad naujiems kanalams liktų daugiau vietos.
+  Search for your topics: "Ieškoti jūsų temų"
+  Search for your topics description: "Randa daugiau naujų kanalų, bet siunčia žodžius iš to, ką žiūrite, į pasirinktą posistemę."
+  Personalize Up Next: "Suasmeninti sąrašą „Sekantis“"
+  Personalize Up Next description: "Pirmiausia rodo jūsų pomėgius atitinkančius vaizdo įrašus. Tai vyksta jūsų įrenginyje."
+  Your interests: "Jūsų pomėgiai"
+  Your interests description: "Išmokta jūsų įrenginyje iš to, ką žiūrite, vertinate, ieškote ir praleidžiate."
 Subscriptions:
   No Subscriptions: "Prenumeratų dar nėra"
   No Subscriptions Description: "Importuokite prenumeratas iš kitos programos ar atsarginės kopijos arba suraskite kanalą ir jį prenumeruokite."

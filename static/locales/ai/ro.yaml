@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Oferă mai mult spațiu canalelor noi legate de interesele tale."
   Turn off recommendations: Dezactivează recomandările
   Recommended for you: "Recomandate pentru tine"
-  Recommendations description: "Ordonează videoclipurile pe dispozitivul tău pe baza istoricului vizionărilor. Identificatorii canalelor și căutările după subiect sunt trimise către backendul selectat pentru a găsi videoclipuri."
+  Recommendations description: "Ordonează videoclipurile pe dispozitivul tău pe baza istoricului vizionărilor. Identificatorii canalelor sunt trimise către backendul selectat pentru a găsi videoclipuri."
   Enable recommendations: "Activează recomandările"
   Recommendations need history: "Vizionează câteva videoclipuri cu istoricul activat pentru a primi recomandări."
   No recommendations: "Nu s-au găsit recomandări. Încearcă să reîmprospătezi după ce vizionezi mai multe videoclipuri."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Personalizează pagina principală pentru a afișa din nou o secțiune.
   Hide subscribed channels: Ascunde canalele la care ești abonat
   Hide subscribed channels description: Ascunde videoclipurile de pe canalele la care ești abonat, ca să rămână mai mult loc pentru canale noi.
+  Search for your topics: "Caută subiectele tale"
+  Search for your topics description: "Găsește mai multe canale noi, dar trimite cuvinte din ce vizionezi către backendul selectat."
+  Personalize Up Next: "Personalizează În continuare"
+  Personalize Up Next description: "Pune primele videoclipurile care se potrivesc intereselor tale. Totul are loc pe dispozitivul tău."
+  Your interests: "Interesele tale"
+  Your interests description: "Învățate pe dispozitivul tău din ce vizionezi, evaluezi, cauți și omiți."
 Subscriptions:
   No Subscriptions: "Încă nu există abonamente"
   No Subscriptions Description: "Importă abonamentele dintr-o altă aplicație sau dintr-o copie de rezervă ori caută un canal și abonează-te la el."

@@ -174,7 +174,7 @@ Home Page:
   Explore description: "מתן יותר מקום לערוצים חדשים הקשורים לתחומי העניין שלך."
   Turn off recommendations: כיבוי המלצות
   Recommended for you: "מומלץ עבורך"
-  Recommendations description: "דירוג סרטונים במכשיר שלך לפי היסטוריית הצפייה שלך. מזהי ערוצים וחיפושים לפי נושא נשלחים לשירות צד השרת שבחרת כדי למצוא סרטונים."
+  Recommendations description: "דירוג סרטונים במכשיר שלך לפי היסטוריית הצפייה שלך. מזהי ערוצים נשלחים לשירות צד השרת שבחרת כדי למצוא סרטונים."
   Enable recommendations: "הפעלת המלצות"
   Recommendations need history: "כדי לקבל המלצות, יש לצפות בכמה סרטונים כששמירת ההיסטוריה מופעלת."
   No recommendations: "לא נמצאו המלצות. כדאי לנסות לרענן לאחר צפייה בסרטונים נוספים."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: התאימו אישית את דף הבית כדי להציג שוב מקטע.
   Hide subscribed channels: הסתרת ערוצים שנרשמת אליהם
   Hide subscribed channels description: מסתיר סרטונים מערוצים שנרשמת אליהם, כדי שלערוצים חדשים יהיה יותר מקום.
+  Search for your topics: "חיפוש הנושאים שלך"
+  Search for your topics description: "מוצא יותר ערוצים חדשים, אבל שולח מילים ממה שצפית בו לשירות צד השרת שבחרת."
+  Personalize Up Next: "התאמה אישית של הסרטון הבא"
+  Personalize Up Next description: "מציב ראשונים סרטונים שמתאימים לתחומי העניין שלך. זה קורה במכשיר שלך."
+  Your interests: "תחומי העניין שלך"
+  Your interests description: "נלמד במכשיר שלך ממה שצפית בו, דירגת, חיפשת ודילגת עליו."
 Subscriptions:
   No Subscriptions: "אין עדיין מינויים"
   No Subscriptions Description: "אפשר לייבא את המינויים מאפליקציה אחרת או מגיבוי, או לחפש ערוץ ולהירשם אליו."

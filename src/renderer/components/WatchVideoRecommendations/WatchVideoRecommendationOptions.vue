@@ -14,6 +14,17 @@
         <RecommendationSavedChoice v-model="hideSaved" />
         <div class="recommendationToggles">
           <FtToggleSwitch
+            v-if="store.getters.getEnableHomeRecommendations"
+            :label="t('Home Page.Personalize Up Next')"
+            :description="t('Home Page.Personalize Up Next description')"
+            :icon="['fas', 'fingerprint']"
+            :default-value="personalize"
+            compact
+            trailing
+            controlled
+            @change="personalize = $event"
+          />
+          <FtToggleSwitch
             :label="t('Home Page.Hide subscribed channels')"
             :description="t('Home Page.Hide subscribed channels description')"
             :icon="['fas', 'subscriptions']"
@@ -41,6 +52,7 @@ import store from '../../store/index'
 
 const { t } = useI18n()
 const hideSaved = useSetting('hideSavedInUpNext')
+const personalize = useSetting('personalizeUpNext')
 const hideSubscribed = computed(() => store.getters.getHideSubscribedInUpNext)
 </script>
 

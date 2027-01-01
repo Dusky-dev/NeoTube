@@ -146,7 +146,7 @@ Home Page:
   Explore description: "Accorder plus de place aux nouvelles chaînes liées à vos centres d’intérêt."
   Turn off recommendations: Désactiver les recommandations
   Recommended for you: "Recommandé pour vous"
-  Recommendations description: "Classez les vidéos sur votre appareil selon votre historique de visionnage. Les identifiants des chaînes et les recherches par sujet sont envoyés au backend sélectionné pour trouver des vidéos."
+  Recommendations description: "Classez les vidéos sur votre appareil selon votre historique de visionnage. Les identifiants des chaînes sont envoyés au backend sélectionné pour trouver des vidéos."
   Enable recommendations: "Activer les recommandations"
   Recommendations need history: "Regardez quelques vidéos avec l'historique activé pour obtenir des recommandations."
   No recommendations: "Aucune recommandation trouvée. Essayez d'actualiser après avoir regardé d'autres vidéos."
@@ -196,6 +196,12 @@ Home Page:
   All sections hidden description: Personnalisez l’accueil pour afficher à nouveau une section.
   Hide subscribed channels: Masquer les chaînes abonnées
   Hide subscribed channels description: Masque les vidéos des chaînes auxquelles vous êtes abonné, pour laisser plus de place aux nouvelles chaînes.
+  Search for your topics: "Rechercher vos sujets"
+  Search for your topics description: "Trouve davantage de nouvelles chaînes, mais envoie des mots issus de ce que vous regardez au backend sélectionné."
+  Personalize Up Next: "Personnaliser À suivre"
+  Personalize Up Next description: "Place en premier les vidéos qui correspondent à vos centres d’intérêt. Cela se passe sur votre appareil."
+  Your interests: "Vos centres d’intérêt"
+  Your interests description: "Appris sur votre appareil à partir de ce que vous regardez, évaluez, recherchez et ignorez."
 Subscriptions:
   No Subscriptions: "Aucun abonnement pour l’instant"
   No Subscriptions Description: "Importez vos abonnements depuis une autre application ou une sauvegarde, ou recherchez une chaîne et abonnez-vous-y."

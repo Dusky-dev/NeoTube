@@ -107,8 +107,27 @@
               controlled
               @change="hideSubscribed = $event"
             />
+            <FtToggleSwitch
+              :label="t('Home Page.Search for your topics')"
+              :description="t('Home Page.Search for your topics description')"
+              :icon="['fas', 'magnifying-glass']"
+              :default-value="topicSearches"
+              compact
+              trailing
+              controlled
+              @change="topicSearches = $event"
+            />
           </div>
           <div class="recommendationSettingsActions">
+            <button
+              type="button"
+              @click="showInterests"
+            >
+              <FtIcon
+                :icon="['fas', 'fingerprint']"
+              />
+              <span>{{ t('Home Page.Your interests') }}</span>
+            </button>
             <button
               type="button"
               @click="reset"
@@ -150,11 +169,12 @@ defineProps({
   /** Home shows only this section, which then always shows in full */
   fullLocked: { type: Boolean, default: false },
 })
-const emit = defineEmits(['update:full', 'reset', 'disable'])
+const emit = defineEmits(['update:full', 'interests', 'reset', 'disable'])
 const exploration = useSetting('recommendationExploration')
 const hideSaved = useSetting('hideSavedRecommendations')
 const hideMusic = useSetting('hideMusicInRecommendations')
 const hideSubscribed = useSetting('hideSubscribedInRecommendations')
+const topicSearches = useSetting('recommendationTopicSearches')
 const { t } = useI18n()
 const id = useId()
 const sheet = useTemplateRef('sheet')
@@ -178,6 +198,9 @@ const choices = computed(() => [
     value: 0.5,
   },
 ])
+function showInterests() {
+  sheet.value.close(() => emit('interests'))
+}
 function reset() {
   // Closing the sheet or dropdown returns focus to the button. The feed
   // reloads once the phone sheet has slid out, not under its animation.

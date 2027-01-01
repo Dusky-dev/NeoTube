@@ -133,7 +133,7 @@ Home Page:
   Explore description: "Gib neuen Kanälen, die zu deinen Interessen passen, mehr Raum."
   Turn off recommendations: Empfehlungen ausschalten
   Recommended for you: "Für dich empfohlen"
-  Recommendations description: "Sortiere Videos auf deinem Gerät anhand deines Wiedergabeverlaufs. Kanal-IDs und thematische Suchanfragen werden an dein ausgewähltes Backend gesendet, um Videos zu finden."
+  Recommendations description: "Sortiere Videos auf deinem Gerät anhand deines Wiedergabeverlaufs. Kanal-IDs werden an dein ausgewähltes Backend gesendet, um Videos zu finden."
   Enable recommendations: "Empfehlungen aktivieren"
   Recommendations need history: "Sieh dir einige Videos mit aktiviertem Wiedergabeverlauf an, um Empfehlungen zu erhalten."
   No recommendations: "Keine Empfehlungen gefunden. Sieh dir weitere Videos an und versuche dann, zu aktualisieren."
@@ -157,6 +157,12 @@ Home Page:
   Hide music in recommendations description: "Blendet Songs und Musikvideos aus. Musik, die du angesehen oder gespeichert hast, beeinflusst deine Empfehlungen nicht mehr."
   Hide subscribed channels: "Abonnierte Kanäle ausblenden"
   Hide subscribed channels description: "Blendet Videos von Kanälen aus, die du abonniert hast, damit neue Kanäle mehr Platz bekommen."
+  Search for your topics: "Nach deinen Themen suchen"
+  Search for your topics description: "Findet mehr neue Kanäle, sendet aber Wörter aus deinen angesehenen Videos an dein ausgewähltes Backend."
+  Personalize Up Next: "Nächste Titel personalisieren"
+  Personalize Up Next description: "Zeigt Videos, die zu deinen Interessen passen, zuerst. Das geschieht auf deinem Gerät."
+  Your interests: "Deine Interessen"
+  Your interests description: "Auf deinem Gerät daraus gelernt, was du ansiehst, bewertest, suchst und überspringst."
   Show in full on the overview: 'Vollständig in der Übersicht anzeigen'
   Show in full on the overview description: 'Zeigt den ganzen Feed hier statt einer Reihe, ohne eigenen Tab.'
   Show in full on the overview only section description: 'Die Startseite zeigt nur diesen Abschnitt, daher immer den ganzen Feed.'

@@ -382,6 +382,8 @@ export function createDefaultSettings({ supportsLocalApi, isElectron, isTelevisi
     watchPageLayout: normalizeWatchPageLayout(null),
     enableHomeRecommendations: false,
     recommendationExploration: 0.2,
+    recommendationTopicSearches: false,
+    personalizeUpNext: true,
     hideSavedRecommendations: 'off',
     hideMusicInRecommendations: false,
     hideMusicInYouTubeRecommendations: false,

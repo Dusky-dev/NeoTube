@@ -231,7 +231,7 @@ Home Page:
   Explore description: Doni pli da spaco al novaj kanaloj rilataj al viaj interesoj.
   Turn off recommendations: Malŝalti rekomendojn
   Recommended for you: Rekomendita por vi
-  Recommendations description: Ordigi videaĵojn sur via aparato laŭ via spekthistorio. Kanalaj identigiloj kaj temaj serĉoj estas senditaj al via elektita interna API por trovi videaĵojn.
+  Recommendations description: Ordigi videaĵojn sur via aparato laŭ via spekthistorio. Kanalaj identigiloj estas senditaj al via elektita interna API por trovi videaĵojn.
   Enable recommendations: Ŝalti rekomendojn
   Recommendations need history: Spektu kelkajn videaĵojn kun ŝaltita historio por ricevi rekomendojn.
   No recommendations: Neniu rekomendo trovita. Provu aktualigi post spekti pli da videaĵoj.
@@ -281,6 +281,12 @@ Home Page:
   All sections hidden description: Personecigu la hejmon por remontri sekcion.
   Hide subscribed channels: Kaŝi abonitajn kanalojn
   Hide subscribed channels description: Kaŝas videaĵojn de kanaloj, kiujn vi abonas, por ke novaj kanaloj ricevu pli da spaco.
+  Search for your topics: "Serĉi viajn temojn"
+  Search for your topics description: "Trovas pli da novaj kanaloj, sed sendas vortojn el tio, kion vi spektas, al via elektita interna API."
+  Personalize Up Next: "Personecigi Sekve"
+  Personalize Up Next description: "Metas unue videaĵojn, kiuj kongruas kun viaj interesoj. Tio okazas sur via aparato."
+  Your interests: "Viaj interesoj"
+  Your interests description: "Lernita sur via aparato el tio, kion vi spektas, taksas, serĉas kaj preterlasas."
 Subscriptions:
   No Subscriptions: "Ankoraŭ neniuj abonoj"
   No Subscriptions Description: "Importu viajn abonojn el alia aplikaĵo aŭ savkopio, aŭ serĉu kanalon kaj abonu ĝin."

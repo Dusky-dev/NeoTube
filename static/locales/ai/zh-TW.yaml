@@ -174,7 +174,7 @@ Home Page:
   Explore description: "為與你興趣相關的新頻道提供更多推薦機會。"
   Turn off recommendations: 關閉推薦
   Recommended for you: "為你推薦"
-  Recommendations description: "根據觀看記錄在你的裝置上對影片進行排序。頻道 ID 和主題搜尋請求會傳送到你所選的後端，以尋找影片。"
+  Recommendations description: "根據觀看記錄在你的裝置上對影片進行排序。頻道 ID 會傳送到你所選的後端，以尋找影片。"
   Enable recommendations: "啟用推薦"
   Recommendations need history: "啟用觀看記錄並觀看一些影片，即可獲得推薦。"
   No recommendations: "找不到推薦內容。觀看更多影片後，請嘗試重新整理。"
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: 自訂首頁以重新顯示區塊。
   Hide subscribed channels: 隱藏已訂閱的頻道
   Hide subscribed channels description: 隱藏你已訂閱頻道的影片，讓新頻道有更多空間。
+  Search for your topics: "搜尋你的主題"
+  Search for your topics description: "能找到更多新頻道，但會將你所看內容中的詞語傳送到你所選的後端。"
+  Personalize Up Next: "個人化接下來播放"
+  Personalize Up Next description: "優先顯示符合你興趣的影片。此操作在你的裝置上進行。"
+  Your interests: "你的興趣"
+  Your interests description: "在你的裝置上根據你觀看、評價、搜尋和略過的內容得出。"
 Subscriptions:
   No Subscriptions: "還沒有訂閱"
   No Subscriptions Description: "從其他應用程式或備份匯入訂閱，或搜尋頻道並訂閱。"

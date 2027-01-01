@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Dať viac priestoru novým kanálom súvisiacim s vašimi záujmami."
   Turn off recommendations: Vypnúť odporúčania
   Recommended for you: "Odporúčané pre vás"
-  Recommendations description: "Zoraďte videá vo svojom zariadení podľa histórie pozerania. Identifikátory kanálov a tematické vyhľadávacie dopyty sa odosielajú do vami zvoleného backendu na vyhľadanie videí."
+  Recommendations description: "Zoraďte videá vo svojom zariadení podľa histórie pozerania. Identifikátory kanálov sa odosielajú do vami zvoleného backendu na vyhľadanie videí."
   Enable recommendations: "Povoliť odporúčania"
   Recommendations need history: "Ak chcete dostávať odporúčania, pozrite si niekoľko videí so zapnutou históriou."
   No recommendations: "Nenašli sa žiadne odporúčania. Skúste obnoviť po pozretí ďalších videí."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Prispôsobte domovskú stránku a znova zobrazte sekciu.
   Hide subscribed channels: Skryť odoberané kanály
   Hide subscribed channels description: Skryje videá z kanálov, ktoré odoberáte, aby nové kanály dostali viac priestoru.
+  Search for your topics: "Vyhľadávať vaše témy"
+  Search for your topics description: "Nájde viac nových kanálov, ale odosiela slová z toho, čo pozeráte, do vami zvoleného backendu."
+  Personalize Up Next: "Prispôsobiť zoznam Ďalšie"
+  Personalize Up Next description: "Radí najskôr videá, ktoré zodpovedajú vašim záujmom. Deje sa to vo vašom zariadení."
+  Your interests: "Vaše záujmy"
+  Your interests description: "Zistené vo vašom zariadení z toho, čo pozeráte, hodnotíte, hľadáte a preskakujete."
 Subscriptions:
   No Subscriptions: "Zatiaľ žiadne odbery"
   No Subscriptions Description: "Importujte odbery z inej aplikácie alebo zálohy, alebo vyhľadajte kanál a prihláste sa na jeho odber."

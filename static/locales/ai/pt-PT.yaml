@@ -124,7 +124,7 @@ Home Page:
   Explore description: "Dá mais espaço a novos canais relacionados com os teus interesses."
   Turn off recommendations: Desativar recomendações
   Recommended for you: "Recomendado para ti"
-  Recommendations description: "Ordena os vídeos no teu dispositivo com base no teu histórico de visualizações. Os identificadores dos canais e as pesquisas por tema são enviados para o backend que selecionaste para encontrar vídeos."
+  Recommendations description: "Ordena os vídeos no teu dispositivo com base no teu histórico de visualizações. Os identificadores dos canais são enviados para o backend que selecionaste para encontrar vídeos."
   Enable recommendations: "Ativar recomendações"
   Recommendations need history: "Vê alguns vídeos com o histórico ativado para receberes recomendações."
   No recommendations: "Não foram encontradas recomendações. Tenta atualizar depois de veres mais vídeos."
@@ -174,6 +174,12 @@ Home Page:
   All sections hidden description: Personalize a página inicial para voltar a mostrar uma secção.
   Hide subscribed channels: Ocultar canais subscritos
   Hide subscribed channels description: Oculta os vídeos dos canais que subscreve, para que os canais novos tenham mais espaço.
+  Search for your topics: "Pesquisar os teus temas"
+  Search for your topics description: "Encontra mais canais novos, mas envia palavras do que vês para o backend que selecionaste."
+  Personalize Up Next: "Personalizar Próximo"
+  Personalize Up Next description: "Coloca primeiro os vídeos que correspondem aos teus interesses. Isto acontece no teu dispositivo."
+  Your interests: "Os teus interesses"
+  Your interests description: "Aprendido no teu dispositivo com o que vês, avalias, pesquisas e ignoras."
 Subscriptions:
   No Subscriptions: "Ainda não há subscrições"
   No Subscriptions Description: "Importe as suas subscrições de outra aplicação ou de uma cópia de segurança, ou pesquise um canal e subscreva-o."

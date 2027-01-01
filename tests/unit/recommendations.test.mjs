@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildRecommendationProfileAsync, rankRecommendationCandidatesAsync, recommendationFeatures } from '../../src/renderer/helpers/recommendations.js'
+import { buildRecommendationProfileAsync, describeRecommendationProfile, rankRecommendationCandidatesAsync, rankUpNext } from '../../src/renderer/helpers/recommendations.js'
+import { recommendationTerms } from '../../src/renderer/helpers/recommendations/text.js'
 const DAY = 86400000
 const now = Date.UTC(2026, 8, 6)
 const watched = (videoId, extra = {}) => ({ videoId, title: 'Linux desktop customization', authorId: 'linux', author: 'Linux channel', lengthSeconds: 600, watchProgress: 500, timeWatched: now, type: 'video', ...extra })
@@ -89,23 +90,23 @@ test('handles a diverse thousand-video vocabulary without exceeding argument lim
     description: Array.from({ length: 80 }, (_, j) => word(i * 240 + 80 + j)).join(' '),
     keywords: Array.from({ length: 80 }, (_, j) => word(i * 240 + 160 + j)),
   }))
-  assert.ok((await profile(history)).interests.size > 100000)
+  assert.ok((await profile(history)).hasInterests)
 })
 
 test('description links and markup do not become topics', () => {
   const description = 'Rust &amp; WebAssembly tutorial<br><a href="https://www.youtube.com/redirect?q=https%3A%2F%2Fexample.org">https://example.org/guide</a> see www.example.net'
-  assert.deepEqual([...recommendationFeatures({ description }).keys()].sort(), ['rust', 'see', 'tutorial', 'webassembly'])
+  assert.deepEqual([...recommendationTerms({ description }).keys()].sort(), ['rust', 'see', 'tutorial', 'webassembly'])
   // History keeps 500 characters of a description, which can end inside a tag
   const cut = 'Rust tutorial ' + ' '.repeat(460) + '<a dir="auto" href="https://www.you'
-  assert.deepEqual([...recommendationFeatures({ description: cut }).keys()].sort(), ['rust', 'tutorial'])
+  assert.deepEqual([...recommendationTerms({ description: cut }).keys()].sort(), ['rust', 'tutorial'])
   // Plain-text descriptions can contain a lone angle bracket, also at the limit
   const plain = 'Rust <3 WebAssembly, i<length tutorial'
-  assert.deepEqual([...recommendationFeatures({ description: plain }).keys()].sort(), ['length', 'rust', 'tutorial', 'webassembly'])
-  assert.deepEqual([...recommendationFeatures({ description: ' '.repeat(480) + plain }).keys()].sort(), ['length', 'rust', 'tutorial', 'webassembly'])
+  assert.deepEqual([...recommendationTerms({ description: plain }).keys()].sort(), ['length', 'rust', 'tutorial', 'webassembly'])
+  assert.deepEqual([...recommendationTerms({ description: ' '.repeat(480) + plain }).keys()].sort(), ['length', 'rust', 'tutorial', 'webassembly'])
   // A quoted `>` stays inside its tag
-  assert.deepEqual([...recommendationFeatures({ description: '<a title="2 > 1" href="https://example.com">Rust</a> tutorial' }).keys()].sort(), ['rust', 'tutorial'])
+  assert.deepEqual([...recommendationTerms({ description: '<a title="2 > 1" href="https://example.com">Rust</a> tutorial' }).keys()].sort(), ['rust', 'tutorial'])
   // Comparisons are not tags, and escaped query parameters stay part of their URL
-  assert.deepEqual([...recommendationFeatures({ description: 'Rust: when x < 10, compile WebAssembly; when x > 20, stop. https://example.org/?id=1&amp;campaign=sponsor' }).keys()].sort(), ['compile', 'rust', 'stop', 'webassembly'])
+  assert.deepEqual([...recommendationTerms({ description: 'Rust: when x < 10, compile WebAssembly; when x > 20, stop. https://example.org/?id=1&amp;campaign=sponsor' }).keys()].sort(), ['compile', 'rust', 'stop', 'webassembly'])
 })
 test('ignores malformed subscriptions while retaining channel strings and objects', async () => {
   for (const subscriptions of [null, {}, 'channel']) {
@@ -113,4 +114,53 @@ test('ignores malformed subscriptions while retaining channel strings and object
   }
   const subscriptions = [null, undefined, {}, false, 42, { id: null }, '', 'string-channel', { id: 'object-channel' }]
   assert.deepEqual([...(await profile([], { subscriptions })).subscriptions], ['string-channel', 'object-channel'])
+})
+
+const session = (seconds, at) => ({ id: { seconds, at } })
+test('separate interests both reach the top, and neither is averaged away by the other', async () => {
+  const history = ['linux1', 'linux2', 'linux3'].map(id => watched(id)).concat(['bread1', 'bread2'].map(id => watched(id, { title: 'Sourdough bread baking', authorId: 'baker' })))
+  const candidates = [
+    ...Array.from({ length: 6 }, (_, i) => video(`linux${i}new`, { title: `Linux desktop tour ${i}`, authorId: `a${i}` })),
+    video('bread-new', { title: 'Sourdough starter', authorId: 'mill' }),
+  ]
+  assert.ok(ids(await rank(candidates, history)).slice(0, 4).includes('bread-new'))
+  const { interests } = describeRecommendationProfile(await profile(history), now)
+  assert.equal(interests.length, 2)
+  assert.ok(interests.some(({ words }) => words.includes('sourdough')))
+})
+test('learns from what gets ignored and watched, beyond topics', async () => {
+  // This viewer opens the long videos of one subject and ignores the short ones, which the starting weights favor
+  const records = Array.from({ length: 120 }, (_, i) => {
+    const long = i % 2 === 0
+    const at = now - (i + 1) * DAY / 4
+    return {
+      ...video(`seen${i}`, { title: 'Linux desktop tips', authorId: `author${i}`, lengthSeconds: long ? 5400 : 240 }),
+      impressions: [at],
+      positions: [i % 10],
+      ...(long ? { clickedAt: at + 1000, sessions: session(5000, at + 5_010_000) } : {}),
+    }
+  })
+  const candidates = [
+    video('long', { title: 'Linux desktop tips extended', authorId: 'x', lengthSeconds: 5400 }),
+    video('short', { title: 'Linux desktop tips brief', authorId: 'y', lengthSeconds: 240 }),
+  ]
+  assert.deepEqual(ids(await rank(candidates, [], { records, exploration: 0 })), ['long', 'short'])
+  assert.deepEqual(ids(await rank(candidates, [watched('seed')], { exploration: 0 })), ['short', 'long'])
+})
+test('a related list connects subjects whose titles share no word', async () => {
+  const records = [
+    { ...video('loaf', { title: 'Sourdough bread baking', authorId: 'baker' }), sessions: session(600, now - DAY), lengthSeconds: 600, related: ['crumb'] },
+  ]
+  const candidates = [video('crumb', { title: 'Perfect baguette crumb', authorId: 'x' }), video('engine', { title: 'Diesel engine repair', authorId: 'y' })]
+  assert.deepEqual(ids(await rank(candidates, [], { records })), ['crumb'])
+})
+test('Up Next moves videos that fit the viewer up and rejected ones to the end', async () => {
+  const records = [{ ...video('blocked', { authorId: 'blocked-channel' }), feedback: 'blockChannel', feedbackAt: now }]
+  const videos = [
+    video('hidden', { authorId: 'blocked-channel' }),
+    video('other', { title: 'Diesel engine repair', authorId: 'x' }),
+    video('fitting', { title: 'Linux desktop customization guide', authorId: 'linux' }),
+  ]
+  const sorted = rankUpNext(videos, { videoId: 'playing', title: 'Garden tour' }, await profile([watched('seed'), watched('seed2')], { records }), now)
+  assert.deepEqual(ids(sorted), ['fitting', 'other', 'hidden'])
 })
