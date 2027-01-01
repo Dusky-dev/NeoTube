@@ -23,7 +23,7 @@
           :aria-pressed="rating === type"
           :aria-label="count === null ? label : t('Display Label', { label, value: formatNumber(count) })"
           :title="label"
-          @click="rateVideo(videoId, type, likeCount, dislikeCount)"
+          @click="rate(type)"
         >
           <FtIcon
             :icon="['fas', rating === type ? `${icon}-filled` : icon]"
@@ -75,12 +75,13 @@ import {
   rateVideo,
   startAccountRatingsRead
 } from '../../helpers/accountRatings'
+import { useIncognitoTab } from '../../tabs/TabContext'
 import store from '../../store'
 
 const props = defineProps({
   likeCount: { type: Number, default: null },
   dislikeCount: { type: Number, default: null },
-  // Rating needs a YouTube video and a signed-in YouTube account.
+  // Rating needs a YouTube video and a signed-in YouTube account or the recommendations.
   videoId: { type: String, default: '' },
   /** Joins a labeled toolbar, with each count below its icon and no like bar */
   stacked: { type: Boolean, default: false }
@@ -101,18 +102,37 @@ function formatCount(count) {
   return props.stacked ? formatNumber(count, { notation: 'compact' }) : formatNumber(count)
 }
 
-const canRate = computed(() => props.videoId !== '' && isSignedInToYouTube(store.getters))
+const canRateOnYouTube = computed(() => props.videoId !== '' && isSignedInToYouTube(store.getters))
+const isIncognitoTab = useIncognitoTab()
+// The recommendations learn from ratings without an account too, which stay on this device.
+const teachesRecommendations = computed(() => props.videoId !== '' && !isIncognitoTab.value &&
+  store.getters.getEnableHomeRecommendations && store.getters.getRememberHistory)
+const canRate = computed(() => canRateOnYouTube.value || teachesRecommendations.value)
 
-// The rating made here, or read from YouTube when the setting allows it.
-const rating = computed(() => canRate.value ? getVideoRating(props.videoId) : null)
+const rating = computed(() => {
+  // The rating made here, or read from YouTube when the setting allows it.
+  if (canRateOnYouTube.value) return getVideoRating(props.videoId)
+  if (!teachesRecommendations.value) return null
+  const feedback = store.state.recommendations.recommendationRecords[props.videoId]?.feedback
+  return feedback === 'positive' ? 'LIKE' : feedback === 'dismiss' ? 'DISLIKE' : null
+})
+
+/** @param {'LIKE' | 'DISLIKE'} type */
+function rate(type) {
+  const learned = rating.value === type ? 'clearFeedback' : type === 'LIKE' ? 'positive' : 'dismiss'
+  if (canRateOnYouTube.value) rateVideo(props.videoId, type, props.likeCount, props.dislikeCount)
+  if (!teachesRecommendations.value) return
+  store.dispatch('recordRecommendationEvent', { type: learned, video: { videoId: props.videoId } })
+    .catch(error => console.error('Could not save the rating for recommendations', error))
+}
 
 // The public counts lack a rating made here, unless they loaded since.
 const shownLikeCount = computed(() => getShownAccountCount('video', props.videoId, props.likeCount))
 const shownDislikeCount = computed(() => getShownVideoDislikeCount(props.videoId, props.dislikeCount))
 
 const rateButtons = computed(() => [
-  { type: 'LIKE', name: 'likeCount', label: t('YouTube Account.Like'), icon: 'thumbs-up', count: shownLikeCount.value },
-  { type: 'DISLIKE', name: 'dislikeCount', label: t('YouTube Account.Dislike'), icon: 'thumbs-down', count: shownDislikeCount.value }
+  { type: 'LIKE', name: 'likeCount', label: canRateOnYouTube.value ? t('YouTube Account.Like') : t('Home Page.More like this'), icon: 'thumbs-up', count: shownLikeCount.value },
+  { type: 'DISLIKE', name: 'dislikeCount', label: canRateOnYouTube.value ? t('YouTube Account.Dislike') : t('Home Page.Not interested'), icon: 'thumbs-down', count: shownDislikeCount.value }
 ].map(button => hideVideoLikesAndDislikes.value ? { ...button, count: null } : button))
 
 const likePercentageRatio = computed(() => {
@@ -128,7 +148,7 @@ const likePercentageRatio = computed(() => {
 // when a token refresh replaces the account.
 watch([
   () => props.videoId,
-  canRate,
+  canRateOnYouTube,
   () => store.getters.getYouTubeAccountLoadRatings,
   () => getYouTubeSyncKey(store.getters.getYouTubeAccount)
 ], async ([videoId, signedIn]) => {

@@ -469,7 +469,8 @@ export const watchHistoryMethods = {
     }
     this.recommendationLoadRetryAt = 0
     if (this.recommendationWatchSession?.videoId !== this.videoId || this.recommendationWatchSession.epoch !== epoch) {
-      this.recommendationWatchSession = { videoId: this.videoId, epoch, sessionId: crypto.randomUUID(), seconds: 0, savedSeconds: 0 }
+      this.recommendationWatchSession = { videoId: this.videoId, epoch, sessionId: crypto.randomUUID(), seconds: 0, savedSeconds: 0, auto: this.autoplayedVideoId === this.videoId }
+      this.autoplayedVideoId = null
       this.recommendationPlaybackSample = null
     }
     const { current, seconds } = sampleRecommendationPlayback(this.recommendationPlaybackSample, {
@@ -492,12 +493,16 @@ export const watchHistoryMethods = {
       await this.$store.dispatch('recordRecommendationEvent', {
         ...session,
         type: 'watch',
+        related: [...this.relatedVideoIds],
         video: {
           videoId: this.videoId,
           title: this.videoTitle,
           author: this.channelName,
           authorId: this.channelId,
           description: this.videoDescription,
+          keywords: [...this.videoTags],
+          viewCount: this.videoViewCount,
+          published: this.videoPublished,
           lengthSeconds: this.videoLengthSeconds,
           isShort: this.isShort,
           isMusic: this.isMusicVideo,

@@ -174,7 +174,7 @@ Home Page:
   Explore description: "興味に関連する新しいチャンネルをより多く表示します。"
   Turn off recommendations: おすすめを無効にする
   Recommended for you: "あなたへのおすすめ"
-  Recommendations description: "再生履歴に基づいて、端末上で動画の順位を付けます。動画を探すために、チャンネル ID とトピックの検索クエリが選択したバックエンドに送信されます。"
+  Recommendations description: "再生履歴に基づいて、端末上で動画の順位を付けます。動画を探すために、チャンネル ID が選択したバックエンドに送信されます。"
   Enable recommendations: "おすすめを有効にする"
   Recommendations need history: "おすすめを表示するには、履歴を有効にして動画をいくつか視聴してください。"
   No recommendations: "おすすめが見つかりませんでした。さらに動画を視聴してから更新してみてください。"
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: ホームをカスタマイズして、セクションを再表示してください。
   Hide subscribed channels: 登録チャンネルを非表示
   Hide subscribed channels description: 登録しているチャンネルの動画を非表示にして、新しいチャンネルが表示される余地を広げます。
+  Search for your topics: "好みのトピックを検索"
+  Search for your topics description: "新しいチャンネルがさらに見つかりますが、視聴内容の単語が選択したバックエンドに送信されます。"
+  Personalize Up Next: "次の動画をパーソナライズ"
+  Personalize Up Next description: "興味に合う動画を先頭に並べます。処理は端末上で行われます。"
+  Your interests: "あなたの興味"
+  Your interests description: "視聴、評価、検索、スキップした内容から端末上で学習したものです。"
 Subscriptions:
   No Subscriptions: "まだ登録チャンネルがありません"
   No Subscriptions Description: "別のアプリやバックアップから登録チャンネルをインポートするか、チャンネルを検索して登録してください。"

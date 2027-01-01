@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Beri lebih banyak ruang untuk channel baru yang terkait dengan minat Anda."
   Turn off recommendations: Nonaktifkan rekomendasi
   Recommended for you: "Direkomendasikan untuk Anda"
-  Recommendations description: "Urutkan video di perangkat Anda berdasarkan histori tontonan. ID channel dan pencarian topik dikirim ke backend yang Anda pilih untuk menemukan video."
+  Recommendations description: "Urutkan video di perangkat Anda berdasarkan histori tontonan. ID channel dikirim ke backend yang Anda pilih untuk menemukan video."
   Enable recommendations: "Aktifkan rekomendasi"
   Recommendations need history: "Tonton beberapa video dengan histori diaktifkan untuk mendapatkan rekomendasi."
   No recommendations: "Tidak ada rekomendasi yang ditemukan. Coba muat ulang setelah menonton lebih banyak video."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Sesuaikan Beranda untuk menampilkan kembali bagian.
   Hide subscribed channels: Sembunyikan saluran yang dilanggan
   Hide subscribed channels description: Menyembunyikan video dari saluran yang Anda langgani, agar saluran baru mendapat lebih banyak ruang.
+  Search for your topics: "Cari topik Anda"
+  Search for your topics description: "Menemukan lebih banyak channel baru, tetapi mengirim kata dari tontonan Anda ke backend yang Anda pilih."
+  Personalize Up Next: "Personalisasi Akan Datang"
+  Personalize Up Next description: "Mendahulukan video yang sesuai dengan minat Anda. Ini terjadi di perangkat Anda."
+  Your interests: "Minat Anda"
+  Your interests description: "Dipelajari di perangkat Anda dari yang Anda tonton, nilai, cari, dan lewati."
 Subscriptions:
   No Subscriptions: "Belum ada langganan"
   No Subscriptions Description: "Impor langganan Anda dari aplikasi lain atau cadangan, atau cari saluran lalu berlangganan."

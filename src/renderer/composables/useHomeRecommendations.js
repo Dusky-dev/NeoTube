@@ -14,10 +14,12 @@ import { findLiveMusic } from '../helpers/liveMusic'
 import { loadVideoCategory } from '../helpers/videoCategory'
 import { keepComputedLinked } from '../helpers/keepComputedLinked'
 import { getSavedVideoIds } from '../helpers/playlist-video-counts'
+import { getSearchHistoryEntryQuery } from '../../search-history'
 import { useIncognitoTab, useTabContext } from '../tabs/TabContext'
 
 let cachedCandidates = null
 const CACHE_LIFETIME = 15 * 60 * 1000
+const PROFILE_LIFETIME = 10 * 60 * 1000
 
 function recommendationExploration() {
   return Math.max(0, Math.min(0.5, Number(store.getters.getRecommendationExploration) || 0))
@@ -124,6 +126,7 @@ const context = computed(() => JSON.stringify({
   familyFriendly: store.getters.getShowFamilyFriendlyOnly,
   hideMusic: store.getters.getHideMusicInRecommendations,
   hideSubscribed: store.getters.getHideSubscribedInRecommendations,
+  topicSearches: store.getters.getRecommendationTopicSearches,
 }))
 const rankingContext = computed(() => JSON.stringify({
   exploration: recommendationExploration(),
@@ -139,6 +142,57 @@ const rankingContext = computed(() => JSON.stringify({
   forbiddenTitles: store.getters.getActiveForbiddenTitles,
   membersOnlyChannels: [...store.getters.getMembersOnlyChannelIdSet],
 }))
+
+const searches = computed(() => {
+  const latest = new Map()
+  for (const entry of store.getters.getSearchHistoryEntries ?? []) {
+    const query = getSearchHistoryEntryQuery(entry)
+    if (!latest.has(query)) latest.set(query, entry.lastUpdatedAt)
+    if (latest.size === 20) break
+  }
+  return [...latest].map(([query, at]) => ({ query, at }))
+})
+
+async function makeProfile(round, isCancelled) {
+  // Snapshot only the bounded learning inputs. Do not track every field of
+  // every history record while Home mounts or serialize the entire library.
+  const inputGroups = { history: eligibleHistory.value, records: records.value, favorites: favorites.value, saved: saved.value }
+  function * snapshotInputs() {
+    const inputs = {}
+    for (const [name, videos] of Object.entries(inputGroups)) {
+      inputs[name] = []
+      for (const video of videos) {
+        inputs[name].push({ ...toRaw(video) })
+        yield
+      }
+    }
+    return inputs
+  }
+  const snapshots = await runCooperatively(snapshotInputs(), isCancelled)
+  if (!snapshots) return null
+  return buildRecommendationProfileAsync(snapshots.history, {
+    records: snapshots.records, favorites: snapshots.favorites, saved: snapshots.saved, subscriptions: subscriptions.value, searches: searches.value, round,
+  }, isCancelled)
+}
+
+/** @type {{ epoch: string, at: number, result: ReturnType<typeof makeProfile> } | null} */
+let sharedProfile = null
+
+/**
+ * What was learned so far, for Up Next. Opening one video after another reuses
+ * it for a while, as learning from everything again takes a moment.
+ */
+export async function getRecommendationProfile() {
+  if (!store.getters.getRecommendationEpoch) await store.dispatch('loadRecommendations')
+  const epoch = store.getters.getRecommendationEpoch
+  if (!epoch) return null
+  if (sharedProfile?.epoch !== epoch || Date.now() - sharedProfile.at > PROFILE_LIFETIME) {
+    const request = { epoch, at: Date.now(), result: makeProfile(0) }
+    sharedProfile = request
+    request.result.catch(() => { if (sharedProfile === request) sharedProfile = null })
+  }
+  return sharedProfile.result
+}
 
 /** @param {import('vue').ComputedRef<string>} source */
 function readLinked(source) {
@@ -199,32 +253,11 @@ export function useHomeRecommendations(visible) {
     return isVisibleUnlessHidden(video) && record?.feedback !== 'blockChannel' && !blockedChannelIds.value.has(video.authorId) &&
       !isHiddenBySubscriptionOrViews(video)
   }
-  async function makeProfile(isCancelled) {
-    // Snapshot only the bounded learning inputs. Do not track every field of
-    // every history record while Home mounts or serialize the entire library.
-    const inputGroups = { history: eligibleHistory.value, records: records.value, favorites: favorites.value, saved: saved.value }
-    function * snapshotInputs() {
-      const inputs = {}
-      for (const [name, videos] of Object.entries(inputGroups)) {
-        inputs[name] = []
-        for (const video of videos) {
-          inputs[name].push({ ...toRaw(video) })
-          yield
-        }
-      }
-      return inputs
-    }
-    const snapshots = await runCooperatively(snapshotInputs(), isCancelled)
-    if (!snapshots) return null
-    return buildRecommendationProfileAsync(snapshots.history, {
-      records: snapshots.records, favorites: snapshots.favorites, saved: snapshots.saved, subscriptions: subscriptions.value, round,
-    }, isCancelled)
-  }
   async function rerank(profile = null, kept = []) {
     if (!visible.value || !enabled.value) return
     const currentRanking = ++rankingGeneration
     const isCancelled = () => currentRanking !== rankingGeneration
-    profile ??= await makeProfile(isCancelled)
+    profile ??= await makeProfile(round, isCancelled)
     if (!profile || isCancelled()) return
     // An impression must affect the next feed, not remove a card under the pointer.
     const learned = {
@@ -333,8 +366,10 @@ export function useHomeRecommendations(visible) {
     } else limit += 24
     if (!useCache) round++
     cachedCandidates = null
-    const learned = await makeProfile(() => generation !== requestGeneration)
+    const learned = await makeProfile(round, () => generation !== requestGeneration)
     if (!learned || generation !== requestGeneration) return
+    // Topics tell the backend more about the viewer than the IDs of watched videos do
+    if (!store.getters.getRecommendationTopicSearches) learned.queries = []
     // Without subscribed channels, their uploads would only take requests and slots.
     const hideSubscribed = store.getters.getHideSubscribedInRecommendations
     const subscriptionIds = subscriptionIdSet.value
@@ -427,7 +462,9 @@ export function useHomeRecommendations(visible) {
   }
   function recordImpression(video, visible, entry) {
     if (!visible || !presented.value || !enabled.value || isIncognitoTab.value || entry?.target.closest('[aria-hidden="true"]')) return
-    store.dispatch('recordRecommendationEvent', { type: 'impression', video, feedId }).catch(handleStoreError)
+    store.dispatch('recordRecommendationEvent', {
+      type: 'impression', video, feedId, position: ranked.value.findIndex(item => item.videoId === video.videoId),
+    }).catch(handleStoreError)
   }
   function cancelRequest() {
     generation++
@@ -490,10 +527,14 @@ export function useHomeRecommendations(visible) {
     else rerank()
   }
   watch(exploration, updateRanking)
-  // Hiding music changes the seeds, and hiding subscribed channels the
-  // sources, so the cards come from new requests.
+  // Hiding music changes the seeds, and hiding subscribed channels or
+  // searching for topics the sources, so the cards come from new requests.
   // A tab in the background reloads once it is shown again.
-  watch([() => store.getters.getHideMusicInRecommendations, () => store.getters.getHideSubscribedInRecommendations], () => {
+  watch([
+    () => store.getters.getHideMusicInRecommendations,
+    () => store.getters.getHideSubscribedInRecommendations,
+    () => store.getters.getRecommendationTopicSearches,
+  ], () => {
     initialized = false
     refresh()
   })

@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Rhoi mwy o le i sianeli newydd sy’n gysylltiedig â’ch diddordebau."
   Turn off recommendations: Diffodd argymhellion
   Recommended for you: "Argymhellion i chi"
-  Recommendations description: "Trefnwch fideos ar eich dyfais yn ôl eich hanes gwylio. Anfonir dynodwyr sianeli a chwiliadau pwnc i'r gwasanaeth cefn rydych wedi'i ddewis i ddod o hyd i fideos."
+  Recommendations description: "Trefnwch fideos ar eich dyfais yn ôl eich hanes gwylio. Anfonir dynodwyr sianeli i'r gwasanaeth cefn rydych wedi'i ddewis i ddod o hyd i fideos."
   Enable recommendations: "Galluogi argymhellion"
   Recommendations need history: "Gwyliwch rai fideos gyda'r hanes wedi'i alluogi i gael argymhellion."
   No recommendations: "Heb ddod o hyd i argymhellion. Rhowch gynnig ar adnewyddu ar ôl gwylio mwy o fideos."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Addaswch yr hafan i ddangos adran eto.
   Hide subscribed channels: Cuddio sianeli rydych wedi tanysgrifio iddynt
   Hide subscribed channels description: Yn cuddio fideos o sianeli rydych wedi tanysgrifio iddynt, fel bod sianeli newydd yn cael mwy o le.
+  Search for your topics: "Chwilio am eich pynciau"
+  Search for your topics description: "Yn canfod rhagor o sianeli newydd, ond yn anfon geiriau o'r hyn rydych yn ei wylio i'r gwasanaeth cefn a ddewiswyd."
+  Personalize Up Next: "Personoli Nesaf"
+  Personalize Up Next description: "Yn rhoi fideos sy'n gweddu i'ch diddordebau yn gyntaf. Mae hyn yn digwydd ar eich dyfais."
+  Your interests: "Eich diddordebau"
+  Your interests description: "Wedi'u dysgu ar eich dyfais o'r hyn rydych yn ei wylio, ei raddio, chwilio amdano a'i hepgor."
 Subscriptions:
   No Subscriptions: "Dim tanysgrifiadau eto"
   No Subscriptions Description: "Mewnforiwch eich tanysgrifiadau o ap arall neu gopi wrth gefn, neu chwiliwch am sianel a thanysgrifio iddi."

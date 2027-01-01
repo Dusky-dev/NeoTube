@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Gefðu nýjum rásum sem tengjast áhugamálum þínum meira vægi."
   Turn off recommendations: Slökkva á meðmælum
   Recommended for you: "Mælt með fyrir þig"
-  Recommendations description: "Raðaðu myndskeiðum á tækinu þínu út frá áhorfsferlinum þínum. Auðkenni rása og efnisleitir eru send á bakendann sem þú valdir til að finna myndskeið."
+  Recommendations description: "Raðaðu myndskeiðum á tækinu þínu út frá áhorfsferlinum þínum. Auðkenni rása eru send á bakendann sem þú valdir til að finna myndskeið."
   Enable recommendations: "Virkja meðmæli"
   Recommendations need history: "Horfðu á nokkur myndskeið með kveikt á áhorfsferli til að fá meðmæli."
   No recommendations: "Engin meðmæli fundust. Prófaðu að endurhlaða eftir að hafa horft á fleiri myndskeið."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Sérsníddu heimasíðuna til að sýna hluta aftur.
   Hide subscribed channels: Fela rásir sem þú ert áskrifandi að
   Hide subscribed channels description: Felur myndskeið frá rásum sem þú ert áskrifandi að, svo nýjar rásir fái meira pláss.
+  Search for your topics: "Leita að efni þínu"
+  Search for your topics description: "Finnur fleiri nýjar rásir en sendir orð úr því sem þú horfir á á bakendann sem þú valdir."
+  Personalize Up Next: "Sérsníða Næst í spilun"
+  Personalize Up Next description: "Setur myndskeið sem passa við áhugamál þín fremst. Þetta gerist á tækinu þínu."
+  Your interests: "Áhugamál þín"
+  Your interests description: "Lært á tækinu þínu af því sem þú horfir á, metur, leitar að og sleppir."
 Subscriptions:
   No Subscriptions: "Engar áskriftir enn"
   No Subscriptions Description: "Flyttu inn áskriftirnar þínar úr öðru forriti eða öryggisafriti, eða leitaðu að rás og gerstu áskrifandi."

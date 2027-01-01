@@ -353,7 +353,7 @@ Home Page:
   Explore description: "Give more space to new channels related to your interests."
   Turn off recommendations: Turn off recommendations
   Recommended for you: "Recommended for you"
-  Recommendations description: "Rank videos on your device using your watch history. Channel IDs and topic searches are sent to your selected backend to find videos."
+  Recommendations description: "Rank videos on your device using your watch history. Channel IDs are sent to your selected backend to find videos."
   Enable recommendations: "Enable recommendations"
   Recommendations need history: "Watch some videos with history enabled to get recommendations."
   No recommendations: "No recommendations found. Try refreshing after watching more videos."
@@ -377,6 +377,12 @@ Home Page:
   Hide music in recommendations description: "Hides songs and music videos. Music you watched or saved no longer shapes your recommendations."
   Hide subscribed channels: "Hide subscribed channels"
   Hide subscribed channels description: "Hides videos from channels you subscribe to, so new channels get more room."
+  Search for your topics: "Search for your topics"
+  Search for your topics description: "Finds more new channels, but sends words from what you watch to your selected backend."
+  Personalize Up Next: "Personalize Up Next"
+  Personalize Up Next description: "Puts videos that match your interests first. This happens on your device."
+  Your interests: "Your interests"
+  Your interests description: "Learned on your device from what you watch, rate, search for, and skip."
   Show in full on the overview: 'Show in full on the overview'
   Show in full on the overview description: 'Shows the whole feed here instead of a row, without a tab of its own.'
   Show in full on the overview only section description: 'Home shows only this section, so it always shows the whole feed.'

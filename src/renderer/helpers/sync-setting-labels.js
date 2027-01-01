@@ -312,6 +312,8 @@ export const SYNC_SETTING_LABELS = {
   vimNavigationScrollStep: 'Settings.General Settings.Vim Navigation.Scroll Step',
   quickSettings: 'Settings.Quick Settings.Quick Settings',
   recommendationExploration: 'Home Page.Discovery',
+  recommendationTopicSearches: 'Home Page.Search for your topics',
+  personalizeUpNext: 'Home Page.Personalize Up Next',
   hideSavedRecommendations: 'Home Page.Hide saved videos',
   hideMusicInRecommendations: ['Home Page.Recommended for you', 'Home Page.Hide music'],
   hideMusicInYouTubeRecommendations: ['YouTube Account.Recommendations', 'Home Page.Hide music'],

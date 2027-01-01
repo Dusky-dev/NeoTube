@@ -77,7 +77,7 @@ Home Page:
   Familiar description: "Eelista vaatamata videoid kanalitelt, mis sulle juba meeldivad."
   Balanced description: "Sega tuttavaid kanaleid uutega, mis vastavad sinu huvidele."
   Explore description: "Anna rohkem ruumi uutele kanalitele, mis on seotud sinu huvidega."
-  Recommendations description: "Järjesta videoid oma seadmes vaatamisajaloo põhjal. Kanalite ID-d ja teemaotsingud saadetakse videote leidmiseks sinu valitud taustateenusele."
+  Recommendations description: "Järjesta videoid oma seadmes vaatamisajaloo põhjal. Kanalite ID-d saadetakse videote leidmiseks sinu valitud taustateenusele."
   Recommendations need history: "Soovituste saamiseks vaata mõnda videot, kui ajalugu on lubatud."
   No recommendations: "Soovitusi ei leitud. Proovi värskendada pärast rohkemate videote vaatamist."
   Recommendations unavailable: "Soovituste laadimine nurjus. Proovi hiljem uuesti."
@@ -110,6 +110,12 @@ Home Page:
   All sections hidden description: Kohanda avalehte, et mõni jaotis uuesti kuvada.
   Hide subscribed channels: Peida tellitud kanalid
   Hide subscribed channels description: Peidab videod kanalitelt, mille oled tellinud, et uued kanalid saaksid rohkem ruumi.
+  Search for your topics: "Otsi sinu teemasid"
+  Search for your topics description: "Leiab rohkem uusi kanaleid, kuid saadab sõnu sinu vaadatust sinu valitud taustateenusele."
+  Personalize Up Next: "Kohanda järgmisi videoid"
+  Personalize Up Next description: "Paigutab ette videod, mis sobivad sinu huvidega. See toimub sinu seadmes."
+  Your interests: "Sinu huvid"
+  Your interests description: "Õpitud sinu seadmes selle põhjal, mida vaatad, hindad, otsid ja vahele jätad."
 Subscriptions:
   No Subscriptions: "Tellimusi veel pole"
   No Subscriptions Description: "Impordi oma tellimused teisest rakendusest või varukoopiast või otsi kanal ja telli see."

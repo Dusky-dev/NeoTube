@@ -87,6 +87,7 @@ const settings = {
   // The feed's tab loads more on its own with this on, which tests of the
   // Load more button turn off.
   generalAutoLoadMorePaginatedItemsEnabled: false,
+  recommendationTopicSearches: true,
 }
 
 // Deliberately omit enableHomeRecommendations to exercise its false default.
@@ -283,6 +284,26 @@ test('opts in before requesting candidates and shows only unseen matching videos
     const entries = await window.ftElectron.dbSettings(findAction)
     return entries.find(entry => entry._id === 'enableHomeRecommendations')?.value
   }, DBActions.GENERAL.FIND)).toBe(true)
+})
+
+test.describe('without topic searches', () => {
+  test.use({ seed: { settings: { ...settings, recommendationTopicSearches: false }, history } })
+
+  test('asks only for the related videos and channels of watched videos, and shows what it learned', async ({ page }) => {
+    const backend = await mockCandidates(page)
+    await goTo(page, 'home')
+    await setEnabled(page, true)
+    await backend.settled()
+    await expect(recommendations(page).locator(RECOMMENDATION_LINKS).filter({ hasText: channelCandidate.title })).toBeVisible()
+    expect(new Set(backend.requests.map(request => request.source))).toEqual(new Set(['channel', 'related']))
+
+    await chooseRecommendationOption(page, 'Your interests')
+    const prompt = page.getByRole('dialog', { name: 'Your interests' })
+    await expect(prompt.getByText(/linux/)).toBeVisible()
+    await expect(prompt.getByText('Linux Desktop Channel')).toBeVisible()
+    await prompt.getByRole('button', { name: 'Close', exact: true }).click()
+    await expect(prompt).toHaveCount(0)
+  })
 })
 
 test('only streams hovered videos after opt-in and drops stale requests across Home and search', async ({ page }) => {

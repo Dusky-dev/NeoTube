@@ -161,7 +161,7 @@ Home Page:
   Explore description: "Geef meer ruimte aan nieuwe kanalen die aansluiten bij je interesses."
   Turn off recommendations: Aanbevelingen uitschakelen
   Recommended for you: "Aanbevolen voor jou"
-  Recommendations description: "Rangschik video's op je apparaat op basis van je kijkgeschiedenis. Kanaal-ID's en zoekopdrachten op onderwerp worden naar de gekozen backend gestuurd om video's te vinden."
+  Recommendations description: "Rangschik video's op je apparaat op basis van je kijkgeschiedenis. Kanaal-ID's worden naar de gekozen backend gestuurd om video's te vinden."
   Enable recommendations: "Aanbevelingen inschakelen"
   Recommendations need history: "Bekijk enkele video's met de geschiedenis ingeschakeld om aanbevelingen te krijgen."
   No recommendations: "Geen aanbevelingen gevonden. Probeer te vernieuwen nadat je meer video's hebt bekeken."
@@ -211,6 +211,12 @@ Home Page:
   All sections hidden description: Pas de startpagina aan om weer een sectie te tonen.
   Hide subscribed channels: Geabonneerde kanalen verbergen
   Hide subscribed channels description: Verbergt video’s van kanalen waarop je bent geabonneerd, zodat nieuwe kanalen meer ruimte krijgen.
+  Search for your topics: "Zoeken naar je onderwerpen"
+  Search for your topics description: "Vindt meer nieuwe kanalen, maar stuurt woorden uit wat je kijkt naar de gekozen backend."
+  Personalize Up Next: "Volgende personaliseren"
+  Personalize Up Next description: "Zet video's die bij je interesses passen vooraan. Dit gebeurt op je apparaat."
+  Your interests: "Je interesses"
+  Your interests description: "Op je apparaat geleerd van wat je kijkt, beoordeelt, zoekt en overslaat."
 Subscriptions:
   No Subscriptions: "Nog geen abonnementen"
   No Subscriptions Description: "Importeer je abonnementen uit een andere app of een back-up, of zoek een kanaal en abonneer je erop."

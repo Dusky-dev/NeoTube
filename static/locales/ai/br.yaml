@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Roit muioc'h a blas da chadennoù nevez liammet ouzh ho tec'hoù."
   Turn off recommendations: Diweredekaat an erbedadennoù
   Recommended for you: "Erbedet evidoc'h"
-  Recommendations description: "Renkit ar videoioù war ho trevnad hervez ho roll istor gweladenniñ. Kaset e vez anavezerioù ar chadennoù ha klaskoù dre sujed d'ar backend hoc'h eus dibabet evit kavout videoioù."
+  Recommendations description: "Renkit ar videoioù war ho trevnad hervez ho roll istor gweladenniñ. Kaset e vez anavezerioù ar chadennoù d'ar backend hoc'h eus dibabet evit kavout videoioù."
   Enable recommendations: "Gweredekaat an erbedadennoù"
   Recommendations need history: "Sellit ouzh un nebeud videoioù gant ar roll istor gweladenniñ gweredekaet evit kaout erbedadennoù."
   No recommendations: "N'eus bet kavet erbedadenn ebet. Klaskit freskaat goude bezañ sellet ouzh muioc'h a videoioù."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Personelait ar bajenn degemer evit diskouez ur rann en-dro.
   Hide subscribed channels: Kuzhat ar chadennoù koumanantet
   Hide subscribed channels description: Kuzhat a ra videoioù ar chadennoù m’emaoc’h koumanantet dezho, evit reiñ muioc’h a blas d’ar chadennoù nevez.
+  Search for your topics: "Klask ho sujedoù"
+  Search for your topics description: "Kavout a ra muioc'h a chadennoù nevez, met kas a ra gerioù eus ar pezh a sellit outañ d'ar backend dibabet ganeoc'h."
+  Personalize Up Next: "Personelaat Da-heul"
+  Personalize Up Next description: "Lakaat a ra da gentañ ar videoioù a glot gant ho tedennoù. War ho trevnad e vez graet."
+  Your interests: "Ho tedennoù"
+  Your interests description: "Desket war ho trevnad diouzh ar pezh a sellit outañ, a briziit, a glaskit hag a lammit dreistañ."
 Subscriptions:
   No Subscriptions: "N'eus koumanant ebet c'hoazh"
   No Subscriptions Description: "Enporzhiit ho koumanantoù eus un arload all pe eus un enrolladenn gwarez, pe klaskit ur chadenn ha koumanantit dezhi."

@@ -227,7 +227,7 @@ Home Page:
   Explore description: "Dona més espai a canals nous relacionats amb els teus interessos."
   Turn off recommendations: Desactiva les recomanacions
   Recommended for you: "Recomanat per a tu"
-  Recommendations description: "Ordena els vídeos al teu dispositiu segons l'historial de visualitzacions. Els identificadors dels canals i les cerques per temes s'envien al motor que has seleccionat per trobar vídeos."
+  Recommendations description: "Ordena els vídeos al teu dispositiu segons l'historial de visualitzacions. Els identificadors dels canals s'envien al motor que has seleccionat per trobar vídeos."
   Enable recommendations: "Activa les recomanacions"
   Recommendations need history: "Mira alguns vídeos amb l'historial activat per obtenir recomanacions."
   No recommendations: "No s'han trobat recomanacions. Prova d'actualitzar després de mirar més vídeos."
@@ -277,6 +277,12 @@ Home Page:
   All sections hidden description: Personalitzeu l'inici per tornar a mostrar una secció.
   Hide subscribed channels: Oculta els canals subscrits
   Hide subscribed channels description: Oculta els vídeos dels canals als quals esteu subscrit, perquè els canals nous tinguin més espai.
+  Search for your topics: "Cerca els teus temes"
+  Search for your topics description: "Troba més canals nous, però envia paraules del que veus al motor que has seleccionat."
+  Personalize Up Next: "Personalitza A continuació"
+  Personalize Up Next description: "Posa primer els vídeos que encaixen amb els teus interessos. Es fa al teu dispositiu."
+  Your interests: "Els teus interessos"
+  Your interests description: "Après al teu dispositiu a partir del que veus, valores, cerques i omets."
 Subscriptions:
   No Subscriptions: "Encara no hi ha subscripcions"
   No Subscriptions Description: "Importeu les subscripcions des d'una altra aplicació o d'una còpia de seguretat, o cerqueu un canal i subscriviu-vos-hi."

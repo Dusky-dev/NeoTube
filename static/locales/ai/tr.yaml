@@ -174,7 +174,7 @@ Home Page:
   Explore description: "İlgi alanlarınızla ilgili yeni kanallara daha fazla yer verin."
   Turn off recommendations: Önerileri kapat
   Recommended for you: "Size önerilenler"
-  Recommendations description: "Videoları izleme geçmişinize göre cihazınızda sıralayın. Videoları bulmak için kanal kimlikleri ve konu aramaları seçtiğiniz arka uca gönderilir."
+  Recommendations description: "Videoları izleme geçmişinize göre cihazınızda sıralayın. Videoları bulmak için kanal kimlikleri seçtiğiniz arka uca gönderilir."
   Enable recommendations: "Önerileri etkinleştir"
   Recommendations need history: "Öneri almak için geçmiş etkin durumdayken birkaç video izleyin."
   No recommendations: "Öneri bulunamadı. Daha fazla video izledikten sonra yenilemeyi deneyin."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Bir bölümü yeniden göstermek için Ana Sayfayı özelleştirin.
   Hide subscribed channels: Abone olunan kanalları gizle
   Hide subscribed channels description: Abone olduğunuz kanalların videolarını gizler, böylece yeni kanallara daha fazla yer kalır.
+  Search for your topics: "Konularınızı ara"
+  Search for your topics description: "Daha fazla yeni kanal bulur, ancak izlediklerinizden kelimeleri seçtiğiniz arka uca gönderir."
+  Personalize Up Next: "Sonraki listesini kişiselleştir"
+  Personalize Up Next description: "İlgi alanlarınıza uyan videoları başa koyar. Bu, cihazınızda gerçekleşir."
+  Your interests: "İlgi alanlarınız"
+  Your interests description: "İzlediğiniz, değerlendirdiğiniz, aradığınız ve atladığınız videolardan cihazınızda öğrenildi."
 Subscriptions:
   No Subscriptions: "Henüz abonelik yok"
   No Subscriptions Description: "Aboneliklerinizi başka bir uygulamadan veya yedekten içe aktarın ya da bir kanal arayıp abone olun."

@@ -245,6 +245,7 @@
                 :full="sectionShownInFull('recommendations')"
                 :full-locked="onlySection"
                 @update:full="setSectionShownInFull('recommendations', $event)"
+                @interests="interestsShown = true"
                 @reset="resetRecommendations"
                 @disable="setRecommendationsEnabled(false)"
               />
@@ -734,6 +735,10 @@
         </FtCard>
       </template>
     </div>
+    <HomeInterestsPrompt
+      v-if="interestsShown"
+      @close="interestsShown = false"
+    />
   </div>
 </template>
 
@@ -767,6 +772,7 @@ import HomeMediaTile from './HomeMediaTile.vue'
 import HomeSectionHeading from './HomeSectionHeading.vue'
 import HomeYouTubeRecommendations from './HomeYouTubeRecommendations.vue'
 import HomeYouTubeRecommendationOptions from './HomeYouTubeRecommendationOptions.vue'
+import HomeInterestsPrompt from './HomeInterestsPrompt.vue'
 import HomeRecommendationOptions from './HomeRecommendationOptions.vue'
 import HomeRecommendationEntry from './HomeRecommendationEntry.vue'
 import HomeRecommendationCard from './HomeRecommendationCard.vue'
@@ -806,6 +812,7 @@ import { isVideoId } from '../../../sharedUtils.js'
 
 const { locale, t } = useI18n()
 const customizing = ref(false)
+const interestsShown = ref(false)
 const customizeLabel = computed(() => customizing.value ? t('Home Page.Done') : t('Home Page.Customize'))
 // Shows only its icon where its label doesn't fit beside the title
 useFittedButtonLabels(useTemplateRef('headingActions'), useTemplateRef('headingActionRow'))

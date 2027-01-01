@@ -211,7 +211,7 @@ Home Page:
   Explore description: "Nameni več prostora novim kanalom, povezanim s tvojimi zanimanji."
   Turn off recommendations: Izklopi priporočila
   Recommended for you: "Priporočeno za vas"
-  Recommendations description: "Razvrstite videoposnetke v svoji napravi na podlagi zgodovine ogledov. Identifikatorji kanalov in iskanja po temah se pošljejo izbranemu zalednemu sistemu za iskanje videoposnetkov."
+  Recommendations description: "Razvrstite videoposnetke v svoji napravi na podlagi zgodovine ogledov. Identifikatorji kanalov se pošljejo izbranemu zalednemu sistemu za iskanje videoposnetkov."
   Enable recommendations: "Omogoči priporočila"
   Recommendations need history: "Oglejte si nekaj videoposnetkov z omogočeno zgodovino, da dobite priporočila."
   No recommendations: "Ni najdenih priporočil. Poskusite osvežiti po ogledu več videoposnetkov."
@@ -261,6 +261,12 @@ Home Page:
   All sections hidden description: Prilagodite domačo stran, da znova prikažete razdelek.
   Hide subscribed channels: Skrij naročene kanale
   Hide subscribed channels description: Skrije videoposnetke s kanalov, na katere ste naročeni, da imajo novi kanali več prostora.
+  Search for your topics: "Išči vaše teme"
+  Search for your topics description: "Najde več novih kanalov, vendar pošilja besede iz tega, kar gledate, izbranemu zalednemu sistemu."
+  Personalize Up Next: "Prilagodi Naslednje na sporedu"
+  Personalize Up Next description: "Na začetek postavi videoposnetke, ki ustrezajo vašim zanimanjem. To se zgodi v vaši napravi."
+  Your interests: "Vaša zanimanja"
+  Your interests description: "Naučeno v vaši napravi iz tega, kar gledate, ocenjujete, iščete in preskočite."
 Subscriptions:
   No Subscriptions: "Še ni naročnin"
   No Subscriptions Description: "Uvozite naročnine iz druge aplikacije ali varnostne kopije ali poiščite kanal in se nanj naročite."

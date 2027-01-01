@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Dành thêm chỗ cho các kênh mới liên quan đến sở thích của bạn."
   Turn off recommendations: Tắt đề xuất
   Recommended for you: "Đề xuất cho bạn"
-  Recommendations description: "Xếp hạng video trên thiết bị của bạn dựa vào lịch sử xem. Mã nhận dạng kênh và các truy vấn tìm kiếm theo chủ đề được gửi đến backend mà bạn đã chọn để tìm video."
+  Recommendations description: "Xếp hạng video trên thiết bị của bạn dựa vào lịch sử xem. Mã nhận dạng kênh được gửi đến backend mà bạn đã chọn để tìm video."
   Enable recommendations: "Bật đề xuất"
   Recommendations need history: "Xem một vài video khi đã bật lịch sử để nhận đề xuất."
   No recommendations: "Không tìm thấy đề xuất nào. Hãy thử làm mới sau khi xem thêm video."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Tùy chỉnh Trang chủ để hiển thị lại một mục.
   Hide subscribed channels: Ẩn các kênh đã đăng ký
   Hide subscribed channels description: Ẩn video từ các kênh bạn đã đăng ký để các kênh mới có thêm chỗ.
+  Search for your topics: "Tìm kiếm chủ đề của bạn"
+  Search for your topics description: "Tìm thêm kênh mới, nhưng gửi các từ trong nội dung bạn xem đến backend mà bạn đã chọn."
+  Personalize Up Next: "Cá nhân hóa mục Tiếp theo"
+  Personalize Up Next description: "Đưa video phù hợp với sở thích của bạn lên đầu. Việc này diễn ra trên thiết bị của bạn."
+  Your interests: "Sở thích của bạn"
+  Your interests description: "Được học trên thiết bị của bạn từ những gì bạn xem, đánh giá, tìm kiếm và bỏ qua."
 Subscriptions:
   No Subscriptions: "Chưa có kênh đăng ký nào"
   No Subscriptions Description: "Nhập các kênh đăng ký từ ứng dụng khác hoặc bản sao lưu, hoặc tìm kiếm một kênh và đăng ký."

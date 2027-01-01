@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Több hely az érdeklődésedhez kapcsolódó új csatornáknak."
   Turn off recommendations: Ajánlások kikapcsolása
   Recommended for you: "Neked ajánlott"
-  Recommendations description: "Rangsorold a videókat az eszközödön a megtekintési előzményeid alapján. A csatornaazonosítókat és a témák szerinti kereséseket a kiválasztott háttérszolgáltatás kapja meg a videók kereséséhez."
+  Recommendations description: "Rangsorold a videókat az eszközödön a megtekintési előzményeid alapján. A csatornaazonosítókat a kiválasztott háttérszolgáltatás kapja meg a videók kereséséhez."
   Enable recommendations: "Ajánlások engedélyezése"
   Recommendations need history: "Nézz meg néhány videót bekapcsolt előzményekkel, hogy ajánlásokat kapj."
   No recommendations: "Nem találhatók ajánlások. Próbálj frissíteni, miután több videót megnéztél."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Szabja testre a kezdőlapot egy szakasz újbóli megjelenítéséhez.
   Hide subscribed channels: Feliratkozott csatornák elrejtése
   Hide subscribed channels description: Elrejti azoknak a csatornáknak a videóit, amelyekre feliratkozott, így az új csatornák több helyet kapnak.
+  Search for your topics: "Keresés a témáidra"
+  Search for your topics description: "Több új csatornát talál, de szavakat küld abból, amit nézel, a kiválasztott háttérszolgáltatásnak."
+  Personalize Up Next: "A Következő lista személyre szabása"
+  Personalize Up Next description: "Előre teszi az érdeklődésedhez illő videókat. Ez az eszközödön történik."
+  Your interests: "Az érdeklődési köreid"
+  Your interests description: "Az eszközödön tanulva abból, amit nézel, értékelsz, keresel és átugrasz."
 Subscriptions:
   No Subscriptions: "Még nincsenek feliratkozások"
   No Subscriptions Description: "Importáld a feliratkozásaidat egy másik alkalmazásból vagy biztonsági mentésből, vagy keress egy csatornát, és iratkozz fel rá."

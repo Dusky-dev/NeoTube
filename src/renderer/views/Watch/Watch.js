@@ -556,6 +556,10 @@ export default defineComponent({
       // The video and channel last added to the YouTube account's watch history.
       youTubeHistoryKey: null,
       recommendationWatchSession: null,
+      // YouTube's Up Next in its own order, which tells which videos are related
+      relatedVideoIds: [],
+      /** @type {string | null} the video that autoplay opened, until it plays */
+      autoplayedVideoId: null,
       recommendationLoadRetryAt: 0,
       historyLastTouchedAt: 0,
       watchProgressAutoSavedAt: 0,
@@ -1286,6 +1290,10 @@ export default defineComponent({
       this.wellbeingFinishing = false
       this.startPlaybackHistory()
     },
+    // Set with each new list, not with the pages that load below it
+    relatedVideoIds() {
+      this.personalizeUpNext()
+    },
     '$store.getters.getEnableWatchStats'() {
       this.watchTimeTracker.clear()
     },
@@ -1745,6 +1753,7 @@ export default defineComponent({
       }
       this.vrProjection = null
       this.recommendedVideos = []
+      this.relatedVideoIds = []
       this.playabilityStatus = ''
       this.adEndTimeUnixMs = 0
       this.errorMessage = null

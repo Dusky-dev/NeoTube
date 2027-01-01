@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Eman leku gehiago zure interesekin lotutako kanal berriei."
   Turn off recommendations: Desaktibatu gomendioak
   Recommended for you: "Zuretzat gomendatuak"
-  Recommendations description: "Sailkatu bideoak zure gailuan ikusitakoen historian oinarrituta. Kanalen identifikatzaileak eta gaien araberako bilaketak hautatutako backend-era bidaltzen dira bideoak aurkitzeko."
+  Recommendations description: "Sailkatu bideoak zure gailuan ikusitakoen historian oinarrituta. Kanalen identifikatzaileak hautatutako backend-era bidaltzen dira bideoak aurkitzeko."
   Enable recommendations: "Gaitu gomendioak"
   Recommendations need history: "Ikusi bideo batzuk historia gaituta gomendioak jasotzeko."
   No recommendations: "Ez da gomendiorik aurkitu. Saiatu freskatzen bideo gehiago ikusi ondoren."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Pertsonalizatu hasiera atal bat berriro erakusteko.
   Hide subscribed channels: Ezkutatu harpidetutako kanalak
   Hide subscribed channels description: Harpidetuta zauden kanaletako bideoak ezkutatzen ditu, kanal berriek leku gehiago izan dezaten.
+  Search for your topics: "Bilatu zure gaiak"
+  Search for your topics description: "Kanal berri gehiago aurkitzen ditu, baina ikusten duzunaren hitzak bidaltzen ditu hautatutako backend-era."
+  Personalize Up Next: "Pertsonalizatu Hurrengoa"
+  Personalize Up Next description: "Zure interesekin bat datozen bideoak lehenik jartzen ditu. Zure gailuan gertatzen da."
+  Your interests: "Zure interesak"
+  Your interests description: "Zure gailuan ikasia, ikusten, baloratzen, bilatzen eta saltatzen duzunetik."
 Subscriptions:
   No Subscriptions: "Oraindik ez dago harpidetzarik"
   No Subscriptions Description: "Inportatu zure harpidetzak beste aplikazio batetik edo babeskopia batetik, edo bilatu kanal bat eta harpidetu."

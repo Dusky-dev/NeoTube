@@ -1,5 +1,7 @@
 import { withoutWatchedDiscoveryVideos } from '../../helpers/history'
 import { isVideoHiddenByPreferences, getSubscribedChannelMatcher, isFromSubscribedChannel } from '../../helpers/subscriptionFilters'
+import { rankUpNext } from '../../helpers/recommendations'
+import { getRecommendationProfile } from '../../composables/useHomeRecommendations'
 import { hasTooFewViews } from '../../helpers/minimum-views'
 import { getSavedVideoIds } from '../../helpers/playlist-video-counts'
 import { watchRouteForVideo } from '../../helpers/downloadPlayback'
@@ -203,10 +205,28 @@ export const upNextMethods = {
    * @param {(() => Promise<import('../../helpers/api/local').LocalWatchNextPage>) | null} [loadNext]
    */
   setRecommendedVideos(videos, loadNext = null) {
+    this.relatedVideoIds = videos.map(video => video.videoId).filter(Boolean)
     this.recommendedVideos = videos.sort(this.sortWatchedVideosLast)
     this.loadNextRecommendations = loadNext
     this.recommendationsLoading = false
     this.recommendationsError = null
+  },
+
+  /** Moves the videos that fit the viewer up, once what was learned on this device is ready. */
+  async personalizeUpNext() {
+    const videos = this.recommendedVideos
+    const getters = this.$store.getters
+    if (!getters.getPersonalizeUpNext || !getters.getEnableHomeRecommendations || !this.rememberHistory ||
+      this.hideRecommendedVideos || videos.length < 2) return
+    try {
+      const profile = await getRecommendationProfile()
+      // Another video or a further page replaced the list
+      if (!profile?.hasInterests || this.recommendedVideos !== videos) return
+      const current = { videoId: this.videoId, title: this.videoTitle, authorId: this.channelId, keywords: this.videoTags }
+      this.recommendedVideos = rankUpNext(videos, current, profile).sort(this.sortWatchedVideosLast)
+    } catch (error) {
+      console.error('Could not personalize Up Next', error)
+    }
   },
 
   /** Adds the next page to the end of Up Next, so what is already listed and plays next stays in place. */
@@ -461,6 +481,7 @@ export const upNextMethods = {
       this.tabRouter.push(this.watchRouteForVideo(nextVideo))
       showToast({ message: this.t('Playing Next Video'), icon: ['fas', 'forward-step'] })
     }
+    if (!forcePlayback) this.autoplayedVideoId = this.queuedPlaybackVideoId
   },
 
   /** Plays the video of the player's Up Next prompt, see `upNextPromptVideo`. */

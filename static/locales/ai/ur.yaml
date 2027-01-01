@@ -239,7 +239,7 @@ Home Page:
   Explore description: آپ کی دلچسپیوں سے متعلق نئے چینلز کو زیادہ جگہ دیں۔
   Turn off recommendations: تجاویز بند کریں
   Recommended for you: آپ کے لیے تجویز کردہ
-  Recommendations description: آپ کی دیکھنے کی ہسٹری کی بنیاد پر ویڈیوز کی درجہ بندی آپ کے ڈیوائس پر ہی کریں۔ ویڈیوز تلاش کرنے کے لیے چینل IDs اور موضوعاتی تلاشیں آپ کے منتخب کردہ بیک اینڈ کو بھیجی جاتی ہیں۔
+  Recommendations description: آپ کی دیکھنے کی ہسٹری کی بنیاد پر ویڈیوز کی درجہ بندی آپ کے ڈیوائس پر ہی کریں۔ ویڈیوز تلاش کرنے کے لیے چینل IDs آپ کے منتخب کردہ بیک اینڈ کو بھیجی جاتی ہیں۔
   Enable recommendations: تجاویز فعال کریں
   Recommendations need history: تجاویز حاصل کرنے کے لیے ہسٹری فعال کر کے کچھ ویڈیوز دیکھیں۔
   No recommendations: کوئی تجویز نہیں ملی۔ مزید ویڈیوز دیکھنے کے بعد ریفریش کر کے دیکھیں۔
@@ -289,6 +289,12 @@ Home Page:
   All sections hidden description: کسی سیکشن کو دوبارہ دکھانے کے لیے ہوم کو حسب ضرورت بنائیں۔
   Hide subscribed channels: سبسکرائب کیے گئے چینلز چھپائیں
   Hide subscribed channels description: ان چینلز کی ویڈیوز چھپاتا ہے جنہیں آپ نے سبسکرائب کیا ہے، تاکہ نئے چینلز کو زیادہ جگہ ملے۔
+  Search for your topics: "اپنے موضوعات تلاش کریں"
+  Search for your topics description: "مزید نئے چینلز تلاش کرتا ہے، لیکن آپ کی دیکھی ہوئی ویڈیوز کے الفاظ آپ کے منتخب کردہ بیک اینڈ کو بھیجتا ہے۔"
+  Personalize Up Next: "اگلا کو ذاتی بنائیں"
+  Personalize Up Next description: "آپ کی دلچسپیوں سے ملتی ویڈیوز پہلے رکھتا ہے۔ یہ آپ کے ڈیوائس پر ہوتا ہے۔"
+  Your interests: "آپ کی دلچسپیاں"
+  Your interests description: "آپ کے ڈیوائس پر اس سے سیکھا گیا جو آپ دیکھتے، درجہ دیتے، تلاش کرتے اور چھوڑ دیتے ہیں۔"
 Subscriptions:
   No Subscriptions: "ابھی تک کوئی سبسکرپشن نہیں"
   No Subscriptions Description: "اپنی سبسکرپشنز کسی دوسری ایپ یا بیک اپ سے درآمد کریں، یا کوئی چینل تلاش کر کے اسے سبسکرائب کریں۔"

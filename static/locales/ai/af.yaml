@@ -242,7 +242,7 @@ Home Page:
   Explore description: Gee meer ruimte aan nuwe kanale wat met u belangstellings verband hou.
   Turn off recommendations: Skakel aanbevelings af
   Recommended for you: Aanbeveel vir u
-  Recommendations description: Rangskik video’s op u toestel met behulp van u kykgeskiedenis. Kanaal-ID’s en onderwerpsoektogte word na u gekose agterent gestuur om video’s te vind.
+  Recommendations description: Rangskik video’s op u toestel met behulp van u kykgeskiedenis. Kanaal-ID’s word na u gekose agterent gestuur om video’s te vind.
   Enable recommendations: Aktiveer aanbevelings
   Recommendations need history: Kyk ’n paar video’s met geskiedenis geaktiveer om aanbevelings te kry.
   No recommendations: Geen aanbevelings gevind nie. Probeer verfris nadat u meer video’s gekyk het.
@@ -292,6 +292,12 @@ Home Page:
   All sections hidden description: Pas Tuis aan om ’n afdeling weer te wys.
   Hide subscribed channels: Versteek ingetekende kanale
   Hide subscribed channels description: Versteek video’s van kanale waarop u ingeteken is, sodat nuwe kanale meer ruimte kry.
+  Search for your topics: "Soek na u onderwerpe"
+  Search for your topics description: "Vind meer nuwe kanale, maar stuur woorde uit wat u kyk na u gekose agterent."
+  Personalize Up Next: "Verpersoonlik Volgende"
+  Personalize Up Next description: "Plaas video’s wat by u belangstellings pas eerste. Dit gebeur op u toestel."
+  Your interests: "U belangstellings"
+  Your interests description: "Op u toestel geleer uit wat u kyk, beoordeel, soek en oorslaan."
 Subscriptions:
   No Subscriptions: "Nog geen intekeninge nie"
   No Subscriptions Description: "Voer jou intekeninge vanaf ’n ander app of ’n rugsteun in, of soek na ’n kanaal en teken daarop in."

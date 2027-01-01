@@ -174,7 +174,7 @@ Home Page:
   Explore description: "Daj više prostora novim kanalima povezanima s tvojim interesima."
   Turn off recommendations: Isključi preporuke
   Recommended for you: "Preporučeno za vas"
-  Recommendations description: "Rangirajte videozapise na svom uređaju na temelju povijesti gledanja. Identifikatori kanala i pretraživanja po temama šalju se odabranom pozadinskom sustavu radi pronalaženja videozapisa."
+  Recommendations description: "Rangirajte videozapise na svom uređaju na temelju povijesti gledanja. Identifikatori kanala šalju se odabranom pozadinskom sustavu radi pronalaženja videozapisa."
   Enable recommendations: "Omogući preporuke"
   Recommendations need history: "Pogledajte nekoliko videozapisa s uključenom poviješću kako biste dobili preporuke."
   No recommendations: "Nema pronađenih preporuka. Pokušajte osvježiti nakon što pogledate još videozapisa."
@@ -224,6 +224,12 @@ Home Page:
   All sections hidden description: Prilagodite početnu stranicu kako biste ponovno prikazali odjeljak.
   Hide subscribed channels: Sakrij pretplaćene kanale
   Hide subscribed channels description: Skriva videozapise s kanala na koje ste pretplaćeni kako bi novi kanali dobili više prostora.
+  Search for your topics: "Traži vaše teme"
+  Search for your topics description: "Pronalazi više novih kanala, ali šalje riječi iz onoga što gledate odabranom pozadinskom sustavu."
+  Personalize Up Next: "Prilagodi popis Sljedeći"
+  Personalize Up Next description: "Stavlja na početak videozapise koji odgovaraju vašim interesima. To se odvija na vašem uređaju."
+  Your interests: "Vaši interesi"
+  Your interests description: "Naučeno na vašem uređaju iz onoga što gledate, ocjenjujete, tražite i preskačete."
 Subscriptions:
   No Subscriptions: "Još nema pretplata"
   No Subscriptions Description: "Uvezite svoje pretplate iz druge aplikacije ili sigurnosne kopije ili potražite kanal i pretplatite se na njega."

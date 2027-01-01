@@ -28,7 +28,7 @@ Home Page:
   Explore description: "Daj więcej miejsca nowym kanałom związanym z Twoimi zainteresowaniami."
   Turn off recommendations: Wyłącz rekomendacje
   Recommended for you: "Polecane dla ciebie"
-  Recommendations description: "Porządkuj filmy na swoim urządzeniu na podstawie historii oglądania. Identyfikatory kanałów i zapytania tematyczne są wysyłane do wybranego backendu w celu wyszukania filmów."
+  Recommendations description: "Porządkuj filmy na swoim urządzeniu na podstawie historii oglądania. Identyfikatory kanałów są wysyłane do wybranego backendu w celu wyszukania filmów."
   Enable recommendations: "Włącz rekomendacje"
   Recommendations need history: "Obejrzyj kilka filmów z włączoną historią, aby otrzymać rekomendacje."
   No recommendations: "Nie znaleziono rekomendacji. Spróbuj odświeżyć po obejrzeniu kolejnych filmów."
@@ -78,6 +78,12 @@ Home Page:
   All sections hidden description: Dostosuj stronę główną, aby ponownie wyświetlić sekcję.
   Hide subscribed channels: Ukryj subskrybowane kanały
   Hide subscribed channels description: Ukrywa filmy z kanałów, które subskrybujesz, aby nowe kanały miały więcej miejsca.
+  Search for your topics: "Szukaj twoich tematów"
+  Search for your topics description: "Znajduje więcej nowych kanałów, ale wysyła słowa z tego, co oglądasz, do wybranego backendu."
+  Personalize Up Next: "Personalizuj listę Następne"
+  Personalize Up Next description: "Umieszcza na początku filmy pasujące do twoich zainteresowań. Dzieje się to na twoim urządzeniu."
+  Your interests: "Twoje zainteresowania"
+  Your interests description: "Poznane na twoim urządzeniu na podstawie tego, co oglądasz, oceniasz, wyszukujesz i pomijasz."
 Subscriptions:
   No Subscriptions: "Brak subskrypcji"
   No Subscriptions Description: "Zaimportuj subskrypcje z innej aplikacji lub kopii zapasowej albo wyszukaj kanał i go zasubskrybuj."

@@ -1,10 +1,12 @@
 // Store the evidence behind interests, rather than an irreversible aggregate.
 // This makes deleting one video's history also remove its learned contribution.
-export const RECOMMENDATION_RECORD_LIMIT = 1500
+export const RECOMMENDATION_RECORD_LIMIT = 4000
 export const RECOMMENDATION_RETENTION_MS = 180 * 86_400_000
 
+const isId = value => typeof value === 'string' && /^[\w-]{1,100}$/.test(value)
+
 export function recommendationVideo(video) {
-  if (!video || typeof video.videoId !== 'string' || !/^[\w-]{1,100}$/.test(video.videoId) || ['meta', '__proto__', 'constructor', 'prototype'].includes(video.videoId)) return null
+  if (!video || !isId(video.videoId) || ['meta', '__proto__', 'constructor', 'prototype'].includes(video.videoId)) return null
   const text = (value, limit) => typeof value === 'string' ? value.slice(0, limit) : ''
   return {
     videoId: video.videoId,
@@ -14,6 +16,7 @@ export function recommendationVideo(video) {
     description: text(video.description, 1500),
     keywords: Array.isArray(video.keywords) ? video.keywords.filter(word => typeof word === 'string').slice(0, 24) : [],
     lengthSeconds: Number.isFinite(Number(video.lengthSeconds)) ? Math.max(0, Number(video.lengthSeconds)) : 0,
+    viewCount: Number.isFinite(Number(video.viewCount)) ? Math.max(0, Number(video.viewCount)) : 0,
     published: Number.isFinite(Number(video.published)) ? Math.max(0, Number(video.published)) : 0,
     isShort: video.isShort === true,
     isMusic: video.isMusic === true,
@@ -26,7 +29,7 @@ export function updateRecommendationRecord(previous, event, now = Date.now()) {
   const video = recommendationVideo(event?.video)
   if (!video || !['impression', 'click', 'watch', 'positive', 'dismiss', 'blockChannel', 'clearFeedback'].includes(event.type)) return previous
   // Cards often omit metadata available during playback. Keep that evidence.
-  for (const key of ['title', 'authorId', 'author', 'description', 'lengthSeconds', 'published']) {
+  for (const key of ['title', 'authorId', 'author', 'description', 'lengthSeconds', 'viewCount', 'published']) {
     if (!video[key] && previous?.[key]) video[key] = previous[key]
   }
   if (!video.keywords.length && previous?.keywords?.length) video.keywords = previous.keywords
@@ -40,22 +43,28 @@ export function updateRecommendationRecord(previous, event, now = Date.now()) {
     updatedAt: now,
   }
   if (event.type === 'watch') {
-    if (typeof event.sessionId !== 'string' || !/^[\w-]{1,100}$/.test(event.sessionId) ||
-      !Number.isFinite(event.seconds) || event.seconds <= 0) return previous
+    if (!isId(event.sessionId) || !Number.isFinite(event.seconds) || event.seconds <= 0) return previous
     const sessions = Object.assign(Object.create(null), previous?.sessions)
     const previousSeconds = sessions[event.sessionId]?.seconds ?? 0
     const seconds = Math.min(event.seconds, 24 * 3600)
     if (seconds <= previousSeconds) return previous
-    sessions[event.sessionId] = { seconds, at: now }
+    sessions[event.sessionId] = { seconds, at: now, ...(event.auto === true ? { auto: true } : {}) }
     record.sessions = Object.fromEntries(Object.entries(sessions).sort((a, b) => b[1].at - a[1].at).slice(0, 8))
     record.watchSeconds = Math.min(1_000_000, (previous?.watchSeconds ?? 0) + seconds - previousSeconds)
     record.lastWatchSeconds = seconds
     record.watchedAt = now
+    // What YouTube lists beside a watched video tells which subjects are close
+    const related = Array.isArray(event.related) ? event.related.filter(isId).slice(0, 20) : []
+    if (related.length > 0) record.related = related
   } else if (event.type === 'impression') {
     // Count visibility once per feed, even across shelf paging and re-renders.
     if (typeof event.feedId !== 'string' || previous?.lastFeedId === event.feedId) return previous
     record.lastFeedId = event.feedId.slice(0, 100)
-    record.impressions = [...(previous?.impressions ?? []), now].slice(-12)
+    const impressions = previous?.impressions ?? []
+    // Older impressions can lack their position in the feed
+    const positions = previous?.positions ?? impressions.map(() => 0)
+    record.impressions = [...impressions, now].slice(-12)
+    record.positions = [...positions, Number.isInteger(event.position) && event.position >= 0 ? event.position : 0].slice(-12)
   } else if (event.type === 'click') {
     record.clickedAt = now
   } else if (event.type === 'clearFeedback') {
